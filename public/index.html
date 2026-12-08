@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header matching Figure 4.5.1 -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#home" class="brand" id="brandLink">Student Management System</a>
+        <nav class="topnav" aria-label="Main navigation">
+          <button type="button" class="nav-link active" data-tab="home">Home</button>
+          <button type="button" class="nav-link" data-tab="add">Add</button>
+          <button type="button" class="nav-link" data-tab="view">View</button>
+          <button type="button" class="nav-link" data-tab="search">Search</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Feedback Banner -->
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- Home / Search Section (matches Figure 4.5.1 wireframe) -->
+      <section id="homeSection" class="panel">
+        <form id="searchForm" class="toolbar" autocomplete="off">
+          <div class="search-group">
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search by name or register number"
+              aria-label="Search by name or register number"
+            />
+            <button type="submit" class="btn btn-dark" id="searchBtn">Search</button>
+            <button type="button" class="btn btn-light hidden" id="clearSearchBtn">Clear</button>
+          </div>
+          <button type="button" class="btn btn-dark" id="addNewBtn">+ Add New</button>
+        </form>
+
+        <div id="searchSummary" class="search-summary hidden"></div>
+
+        <div class="table-wrap">
+          <table class="student-table" aria-label="Student records">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Register No.</th>
+                <th>Department</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody">
+              <tr>
+                <td colspan="5" class="empty-cell">Loading student records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Full View Section (all Figure 4.5.2 columns) -->
+      <section id="viewSection" class="panel hidden">
+        <div class="section-header">
+          <div>
+            <h2>All Student Records</h2>
+            <p class="subtitle">Complete view of the <code>students</code> table (student_id, name, register_no, department, year, email, phone)</p>
+          </div>
+          <div class="stats-row">
+            <div class="stat-pill">Total: <strong id="statTotal">0</strong></div>
+            <div class="stat-pill">Departments: <strong id="statDepts">0</strong></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="student-table" aria-label="Complete student records">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Register No.</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th class="col-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="fullStudentTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Add Student Section (Nav "Add" tab) -->
+      <section id="addSection" class="panel hidden">
+        <div class="section-header">
+          <div>
+            <h2>Add New Student</h2>
+            <p class="subtitle">Insert a new record into the <code>students</code> database table.</p>
+          </div>
+        </div>
+
+        <form id="inlineAddForm" class="student-form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="inlineName">Name</label>
+              <input id="inlineName" name="name" type="text" maxlength="100" required placeholder="e.g. Aarav Sharma" />
+            </div>
+            <div class="form-field">
+              <label for="inlineRegisterNo">Register No.</label>
+              <input id="inlineRegisterNo" name="register_no" type="text" maxlength="20" required placeholder="e.g. 2024CA005" />
+            </div>
+            <div class="form-field">
+              <label for="inlineDepartment">Department</label>
+              <input id="inlineDepartment" name="department" type="text" list="departmentList" maxlength="100" required placeholder="e.g. Computer Applications" />
+            </div>
+            <div class="form-field">
+              <label for="inlineYear">Year</label>
+              <select id="inlineYear" name="year" required>
+                <option value="">Select Year</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="inlineEmail">Email</label>
+              <input id="inlineEmail" name="email" type="email" maxlength="100" required placeholder="e.g. student@college.edu" />
+            </div>
+            <div class="form-field">
+              <label for="inlinePhone">Phone</label>
+              <input id="inlinePhone" name="phone" type="tel" maxlength="15" required placeholder="e.g. 9876543210" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-light" id="inlineCancelBtn">Back to Home</button>
+            <button type="submit" class="btn btn-dark">Save Student</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Student Management System</span>
+      <span id="dbStatusBadge" class="db-badge">Checking database...</span>
+    </footer>
+  </div>
+
+  <!-- Shared Department Suggestions -->
+  <datalist id="departmentList">
+    <option value="Computer Applications"></option>
+    <option value="Computer Science"></option>
+    <option value="Information Technology"></option>
+    <option value="Electronics and Communication"></option>
+    <option value="Mechanical Engineering"></option>
+    <option value="Commerce"></option>
+  </datalist>
+
+  <!-- Add / Edit Modal -->
+  <div id="studentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Student</h3>
+        <button type="button" class="icon-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="modalStudentForm" class="student-form">
+        <input type="hidden" id="modalStudentId" />
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="modalName">Name</label>
+            <input id="modalName" name="name" type="text" maxlength="100" required placeholder="e.g. Aarav Sharma" />
+          </div>
+          <div class="form-field">
+            <label for="modalRegisterNo">Register No.</label>
+            <input id="modalRegisterNo" name="register_no" type="text" maxlength="20" required placeholder="e.g. 2024CA005" />
+          </div>
+          <div class="form-field">
+            <label for="modalDepartment">Department</label>
+            <input id="modalDepartment" name="department" type="text" list="departmentList" maxlength="100" required placeholder="e.g. Computer Applications" />
+          </div>
+          <div class="form-field">
+            <label for="modalYear">Year</label>
+            <select id="modalYear" name="year" required>
+              <option value="">Select Year</option>
+              <option value="1">1st Year</option>
+              <option value="2">2nd Year</option>
+              <option value="3">3rd Year</option>
+              <option value="4">4th Year</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="modalEmail">Email</label>
+            <input id="modalEmail" name="email" type="email" maxlength="100" required placeholder="e.g. student@college.edu" />
+          </div>
+          <div class="form-field">
+            <label for="modalPhone">Phone</label>
+            <input id="modalPhone" name="phone" type="tel" maxlength="15" required placeholder="e.g. 9876543210" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-light" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-dark" id="modalSubmitBtn">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Student Details Modal -->
+  <div id="detailsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 id="detailsTitle">Student Details</h3>
+        <button type="button" class="icon-close" id="closeDetailsBtn" aria-label="Close details">&times;</button>
+      </div>
+      <dl id="detailsList" class="details-list"></dl>
+      <div class="form-actions">
+        <button type="button" class="btn btn-light" id="closeDetailsFooterBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 id="deleteTitle">Delete Student</h3>
+        <button type="button" class="icon-close" id="closeDeleteBtn" aria-label="Close dialog">&times;</button>
+      </div>
+      <p id="deleteMessage" class="delete-message">Are you sure you want to delete this student?</p>
+      <div class="form-actions">
+        <button type="button" class="btn btn-light" id="cancelDeleteBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
